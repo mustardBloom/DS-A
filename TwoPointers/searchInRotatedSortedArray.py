@@ -43,7 +43,7 @@ class Solution:
                 return i if nums[i]==target else -1
             mid = (i+j)//2
             if (target==nums[mid]):
-                return mid;
+                return mid
             
             if nums[mid]>=nums[i]:
                 if target >=nums[i] and target <nums[mid]:

@@ -56,7 +56,7 @@ class Solution:
             # print(ord(char))
             # If char was seen AND is within current window
             #if seen[char] != -1 and seen[char] >= left:
-            if char in seen and seen[char] >= left:
+            if char in seen and seen[char] >= left: ###!!for this condiction, we need an edge case when the char is seen but not in the current window
                 # Move left pointer past the duplicate
                 left = seen[char] + 1
             

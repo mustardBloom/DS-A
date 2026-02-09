@@ -37,17 +37,54 @@ Follow-up: Can you come up with an algorithm that is less than O(n2) time comple
 """
 
 from typing import List
+# class Solution:
+#     def twoSum(self, nums: List[int], target: int) -> List[int]:
+#         mp = {}
+#         for i, num in enumerate(nums):
+#             complement = target - num
+#             if complement in mp:
+#                 v = mp[complement]
+#                 return [v, i]
+#             mp[num] = i
+#         return []
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
+    def twoSum(self, num: List[int], target: int)-> List[int]:
         mp = {}
-        for i, num in enumerate(nums):
-            complement = target - num
-            if complement in mp:
-                return [mp[complement], i]
-            mp[num] = i
+        for i, n in enumerate(num):
+            k = target - n
+            if k in mp:
+                return [mp[k], i]
+            mp[n] = i
         return []
-
+    
 s = Solution()
-nums = [2,7,11,15]
+nums = [2,7,11,15,1,8]
 target = 9  
 print(s.twoSum(nums, target))
+
+
+"""
+Refined Explanation:
+This is a hash map (dictionary) approach to find two numbers that sum to the target.
+
+1. Create an empty hash map to store {value: index}
+2. For each number in the list:
+
+        Calculate the complement: target - current_number
+        If the complement exists in the hash map → we found the pair, return both indices
+        Otherwise, add {current_number: index} to the hash map
+
+
+3. The hash map lets us check for the complement in O(1) time
+
+Why it works: For each number, we ask "Have I already seen the number that would complete this pair?" The hash map remembers all previously seen numbers and their positions.
+Time: O(n) — single pass through the array
+Space: O(n) — hash map stores up to n elements
+
+"""
+
+
+
+
+
+
